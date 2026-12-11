@@ -1,0 +1,26 @@
+{
+  "info": {
+    "name": "Campusly Student Management API",
+    "description": "CRUD, search, validation, and dashboard requests for the Campusly API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "studentId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Dashboard summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/summary" } },
+    { "name": "Get students (search and pagination)", "request": { "method": "GET", "url": "{{baseUrl}}/api/students?page=0&size=10&search=asha&sortBy=enrollmentDate&direction=desc" } },
+    { "name": "Get student by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" } },
+    {
+      "name": "Create student",
+      "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('studentId', pm.response.json().id);"], "type": "text/javascript" } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Asha\",\n  \"lastName\": \"Patel\",\n  \"email\": \"asha.patel@example.com\",\n  \"phoneNumber\": \"+91 98765 43210\",\n  \"dateOfBirth\": \"2005-04-12\",\n  \"gender\": \"Female\",\n  \"address\": \"Pune\",\n  \"course\": \"Computer Science\",\n  \"enrollmentDate\": \"2025-08-01\"\n}" }, "url": "{{baseUrl}}/api/students" }
+    },
+    { "name": "PUT full update", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Asha\",\n  \"lastName\": \"Patel\",\n  \"email\": \"asha.patel@example.com\",\n  \"phoneNumber\": \"+91 98765 43210\",\n  \"dateOfBirth\": \"2005-04-12\",\n  \"gender\": \"Female\",\n  \"address\": \"Pune\",\n  \"course\": \"Mathematics\",\n  \"enrollmentDate\": \"2025-08-01\"\n}" }, "url": "{{baseUrl}}/api/students/{{studentId}}" } },
+    { "name": "PATCH partial update", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"course\": \"Physics\",\n  \"phoneNumber\": null\n}" }, "url": "{{baseUrl}}/api/students/{{studentId}}" } },
+    { "name": "Invalid email (expect 400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Test\",\n  \"lastName\": \"Student\",\n  \"email\": \"not-an-email\",\n  \"course\": \"Biology\",\n  \"enrollmentDate\": \"2025-08-01\"\n}" }, "url": "{{baseUrl}}/api/students" } },
+    { "name": "Duplicate email (expect 409)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Asha\",\n  \"lastName\": \"Patel\",\n  \"email\": \"asha.patel@example.com\",\n  \"course\": \"Biology\",\n  \"enrollmentDate\": \"2025-08-01\"\n}" }, "url": "{{baseUrl}}/api/students" } },
+    { "name": "Delete student", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}" } }
+  ]
+}
